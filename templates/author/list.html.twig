@@ -1,0 +1,21 @@
+{{titre}}
+{# {{authors}}#}
+<ul>
+{% if authors is defined and authors is not empty %}
+
+{% for auth in authors %}
+{% set i = 0 %}
+<li> {{auth.id}} </li>
+<li> <img src ={{auth.picture}} /></li>
+<li> {{auth.username|upper}} </li>
+<li> {{auth.email}} </li>
+<li> {{auth.nb_books}} </li>
+{%  set i = i + auth.nb_books %}
+{% endfor %}
+{% else %}
+<h3>le tableau est vide !!</h3>
+{% endif %}
+<h3> le nombre des auteurs : {{authors | length}}</h3>
+<h5> le nombre total des livres de tous les auteurs :  {{i}} </h5>
+
+</ul>
